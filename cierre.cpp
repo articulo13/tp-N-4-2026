@@ -55,9 +55,9 @@ int main()
             return 1;
         }
  
-        string nombrearchivo = "datos/comandas_" + to_string(dia) + "-" + to_string(mesArchivo) + "-" + to_string(anio) + ".dat";
- 
-        archivos[i] = fopen(nombrearchivo.c_str(), "rb");
+        char nombrearchivo[100];
+         snprintf(nombrearchivo, sizeof(nombrearchivo), "datos/comandas_%02d-%02d-%04d.dat", dia, mesArchivo, anio);
+         archivos[i] = fopen(nombrearchivo, "rb");
  
         if (archivos[i] == NULL)
         {
@@ -80,9 +80,10 @@ int main()
     cin >> mes;
     cout << "Numero de semana: ";
     cin >> semana;
-    string nombre = "datos/comandas_semana_S" + to_string(semana) + "-" + to_string(mes) + ".dat";
- 
-    FILE *salida = fopen(nombre.c_str(), "wb");
+    
+    char nombre[100];
+       snprintf(nombre, sizeof(nombre), "datos/comandas_semana_s%d-%02d.dat", semana, mes);
+      FILE *salida = fopen(nombre, "wb");
  
     if (salida == NULL)
     {
