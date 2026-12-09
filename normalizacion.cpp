@@ -46,7 +46,7 @@ void OrdenarArchivo(const char* nombre,int x);
 void IncripitarClave(mozo& m);
 void CorteDeControlArchivo();  //Corte de control con el archivo auxiliar  para generar el  archivo "Mozos.dat"
 // PLANILLAS Y STOCK 
-long busquedabinaria(const char* nombre, int codigo, Producto& r); //busqueda binaria para encontrar el stock (mediante las casillas fisicas)
+long busquedabinaria(FILE* f, int codigo, Producto& r); //busqueda binaria para encontrar el stock (mediante las casillas fisicas)
 void actualizarStock();
 int obtenerIdMozo(const char* nombreBuscado); // para poder generar las plinllas por dia
 void generarPlanillasPorDia();
@@ -275,10 +275,9 @@ void CorteDeControlArchivo(){
 }
 
 
-//PARTE DE Planillas por dia y el stock  ----------------------------------------------------------------------------------------
+//PARTE DE Planillas por dia y el stock ------------------------- KEVIN ----------------------------------------------------------------------------------------
 
-long busquedabinaria(const char* nombre, int codigo, Producto& r){ //busqieda de la posicion del producto
-	FILE* f = fopen(nombre, "rb");
+long busquedabinaria(FILE* f, int codigo, Producto& r){ //busqieda de la posicion del producto
     if (f == NULL) return -1;
 
     fseek(f, 0, SEEK_END);
@@ -317,7 +316,7 @@ void actualizarStock(){ // se actualiza el numero de stock del producto
 	ComandaHistorica comanda;
 	Producto prod;
 	while (fread(&comanda, sizeof(ComandaHistorica), 1, fCom) == 1){ // bucle de lectura
-		long pos = busquedabinaria( "datos/inventario.dat", comanda.codProd, prod); //llamamos a la funcion que creamos
+		long pos = busquedabinaria( fInv, comanda.codProd, prod); //llamamos a la funcion que creamos
 			if (pos != -1){
 			prod.stockActual -= comanda.cantidad;
 			fseek(fInv, pos * sizeof(Producto), SEEK_SET); // descuenta del archivo inventario
