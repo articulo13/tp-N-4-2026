@@ -298,7 +298,7 @@ long busquedabinaria(FILE* f, int codigo, Producto& r){ //busqieda de la posicio
         }
     }
 
-    fclose(f);
+    
     return pos;
 
 }
