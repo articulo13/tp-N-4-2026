@@ -277,7 +277,7 @@ void CorteDeControlArchivo(){
 
 //PARTE DE Planillas por dia y el stock ------------------------- KEVIN ----------------------------------------------------------------------------------------
 
-long busquedabinaria(FILE* f, int codigo, Producto& r){ //busqieda de la posicion del producto
+long busquedabinaria(FILE* f, int codigo, Producto& r){ //busqieda de la posicion del producto y CAMBIE LA RUTA 
     if (f == NULL) return -1;
 
     fseek(f, 0, SEEK_END);
@@ -316,7 +316,7 @@ void actualizarStock(){ // se actualiza el numero de stock del producto
 	ComandaHistorica comanda;
 	Producto prod;
 	while (fread(&comanda, sizeof(ComandaHistorica), 1, fCom) == 1){ // bucle de lectura
-		long pos = busquedabinaria( fInv, comanda.codProd, prod); //llamamos a la funcion que creamos
+		long pos = busquedabinaria( fInv, comanda.codProd, prod); //llamamos a la funcion que creamos, CAMBIE LA RUTA
 			if (pos != -1){
 			prod.stockActual -= comanda.cantidad;
 			fseek(fInv, pos * sizeof(Producto), SEEK_SET); // descuenta del archivo inventario
