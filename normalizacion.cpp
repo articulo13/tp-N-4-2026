@@ -217,7 +217,7 @@ void CorteDeControlArchivo(){
 	mozo m;
 	
 	FILE* a= fopen("auxiliar.dat","rb"); //abrimos el archivo en modo lectura
-	FILE* b= fopen("mozos.dat","wb");    //abrimos el archivo en modo escritura, como no existe  se crea uno.
+	FILE* b= fopen("datos/mozos.dat","wb");    //abrimos el archivo en modo escritura, como no existe  se crea uno.
 	
 	if(a == NULL){
 		
@@ -333,7 +333,7 @@ void actualizarStock(){ // se actualiza el numero de stock del producto
 }
 
 int obtenerIdMozo(const char* nombreBuscado) { //funcion axiliar para las planillas
-    FILE* fMozos = fopen("mozos.dat", "rb"); //abre el archivo que hizo alex
+    FILE* fMozos = fopen("datos/mozos.dat", "rb"); //abre el archivo que hizo alex
     
     if (fMozos == NULL) {
         cout << "Error: No se pudo abrir el archivo mozos.dat" << endl;
