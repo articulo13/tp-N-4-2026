@@ -364,7 +364,7 @@ void generarPlanillasPorDia() {
 
     ComandaHistorica ch;
 
-	// LÍNEAS AGREGADAS: Arreglo para registrar las fechas encontradas y ordenarlas al final[cite: 1]
+	// LÍNEAS AGREGADAS: Arreglo para registrar las fechas encontradas y ordenarlas al final
     char fechasEncontradas[50][11]; 
     int cantFechas = 0;
 
@@ -387,7 +387,7 @@ void generarPlanillasPorDia() {
             char nombreArchivoDia[60];
             sprintf(nombreArchivoDia, "datos/comandas_%s.dat", ch.fecha);
 
-			//Verificamos si es una fecha nueva para agregarla a la lista[cite: 1]
+			//Verificamos si es una fecha nueva para agregarla a la lista:
             bool yaEstaEnLista = false;
             for (int i = 0; i < cantFechas; i++) {
                 if (strcmp(fechasEncontradas[i], ch.fecha) == 0) {
@@ -411,7 +411,7 @@ void generarPlanillasPorDia() {
 
     fclose(fHist);
 
-	// LÍNEAS AGREGADAS: ACÁ SE LLAMA A ORDENAR: Recorremos las fechas y ordenamos cada planilla[cite: 1]
+	// LÍNEAS AGREGADAS: ACÁ SE LLAMA A ORDENAR: Recorremos las fechas y ordenamos cada planilla
     for (int i = 0; i < cantFechas; i++) {
         char nombreArchivo[60];
         sprintf(nombreArchivo, "datos/comandas_%s.dat", fechasEncontradas[i]); //en teoria se arregla el bug y se ordena 

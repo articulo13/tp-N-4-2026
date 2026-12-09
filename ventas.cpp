@@ -255,7 +255,10 @@ void ordenarMozo(Comanda lista[], int cantidad) {
 }
 
 void ordenarPlanilla(char nombreArchivo[]) {
-    FILE* archivo = fopen(nombreArchivo, "rb");
+	char ruta[256];
+    snprintf(ruta, sizeof(ruta), "datos/%s", nombreArchivo);
+	
+    FILE* archivo = fopen(ruta, "rb");
     if (archivo == NULL) {
         cout << "No hay ventas para ordenar en la planilla." << endl;
         return;
@@ -278,7 +281,7 @@ void ordenarPlanilla(char nombreArchivo[]) {
  
     ordenarMozo(lista, cantidad);
  
-    archivo = fopen(nombreArchivo, "wb");
+    archivo = fopen(ruta, "wb");
     if (archivo == NULL) {
         cout << "Error al reescribir " << nombreArchivo << endl;
         return;
